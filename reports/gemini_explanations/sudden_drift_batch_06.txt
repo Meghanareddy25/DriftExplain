@@ -1,0 +1,114 @@
+### 1. Experimental Overview
+
+This experiment evaluates feature-level drift and model stability within the project *"Understanding Machine Learning Drift Through Feature-Level Analysis and Generative Explanations"*. The benchmark utilizes the UCI Adult Income dataset, with the task of predicting whether an individual earns more than \$50,000 per year (positive class: `>50K`) using a baseline Random Forest classifier. 
+
+The evaluation focuses on batch 6 under a `sudden_drift` scenario, comprising 977 evaluation records across 14 input features. Drift detection methodology couples two-sample statistical hypothesis testing—the two-sample Kolmogorov-Smirnov (KS) test for continuous variables and the Chi-square test for categorical variables—with the Benjamini-Hochberg adjustment to control false discovery rates. In addition, the Population Stability Index (PSI) is computed for each feature to quantify the magnitude of distributional shifts. Model behavior is examined through SHAP (SHapley Additive exPlanations) mean absolute feature attributions, while classification efficacy is evaluated using accuracy, precision, recall, F1-score, and ROC AUC against a matched no-drift control batch.
+
+---
+
+### 2. Drift Detection Findings
+
+Across the 14 monitored features, drift was formally detected in exactly 3 features: `age`, `hours-per-week`, and `workclass`. 
+
+```
++----------------+------------+---------------------------+---------------------------+--------------------+-------------------+----------------+
+| Feature        | Test Type  | Raw p-value               | Adjusted p-value (BH)     | PSI Value          | PSI Severity      | Drift Detected |
++----------------+------------+---------------------------+---------------------------+--------------------+-------------------+----------------+
+| age            | KS         | 5.274989989469139e-42     | 2.4616619950855983e-41    | 2.1549971186430703 | High              | True           |
+| hours-per-week | KS         | 7.523503420002435e-218    | 1.0532904788003409e-216   | 0.11662873077143833| Moderate          | True           |
+| workclass      | Chi-square | 3.8992867936786347e-50    | 2.7295007555750443e-49    | 0.185372567838375  | Moderate          | True           |
++----------------+------------+---------------------------+---------------------------+--------------------+-------------------+----------------+
+```
+
+The statistical evidence for these three features is summarized as follows:
+* **`age`**: Evaluated via the KS test, yielding a raw $p$-value of $5.274989989469139 \times 10^{-42}$ and an adjusted $p$-value of $2.4616619950855983 \times 10^{-41}$. It recorded a PSI of $2.1549971186430703$, flagged as both statistical drift (`statistical_drift = True`) and PSI drift (`psi_drift = True`), with a "High" PSI severity.
+* **`hours-per-week`**: Evaluated via the KS test, yielding a raw $p$-value of $7.523503420002435 \times 10^{-218}$ and an adjusted $p$-value of $1.0532904788003409 \times 10^{-216}$. Its PSI value was $0.11662873077143833$ ("Moderate" PSI severity). Although it satisfied the criteria for statistical drift (`statistical_drift = True`), it did not meet the specific threshold for PSI-based drift (`psi_drift = False`).
+* **`workclass`**: Evaluated via the Chi-square test, yielding a raw $p$-value of $3.8992867936786347 \times 10^{-50}$ and an adjusted $p$-value of $2.7295007555750443 \times 10^{-49}$. The PSI was $0.185372567838375$ ("Moderate" PSI severity). Similar to `hours-per-week`, it was confirmed as a statistical drift (`statistical_drift = True`), but not as a PSI drift (`psi_drift = False`).
+
+For the remaining 11 features (`fnlwgt`, `education-num`, `capital-gain`, `capital-loss`, `education`, `marital-status`, `occupation`, `relationship`, `race`, `sex`, and `native-country`), drift was not detected (`drift_detected = False`). All displayed "Low" PSI severity:
+* For `race`, the raw Chi-square $p$-value was $0.028242222673522346$, but after Benjamini-Hochberg correction, the adjusted $p$-value rose to $0.09884777935732822$, successfully avoiding a false-positive detection at the standard $\alpha = 0.05$ significance level.
+* Continuous features `capital-gain` and `capital-loss` exhibited negligible distribution movement, both registering a PSI of $0.0$ and adjusted $p$-values of $0.9999999290619629$.
+
+It is methodologically vital to decouple hypothesis-driven statistical drift detection from PSI severity metrics. Hypothesis tests assess whether the batch and reference sample data originate from distinct probability distributions given sample size constraints, whereas PSI gauges the distance between empirical bin proportions. Consequently, an elevated or moderate PSI metric does not inherently constitute statistical significance on its own, nor does a low PSI preclude statistically significant shifts in high-powered regimes.
+
+---
+
+### 3. Feature-Level SHAP Analysis
+
+Feature importance dynamics were tracked via the mean absolute SHAP value, measuring changes in average absolute model attribution between the reference baseline and the evaluation batch. 
+
+```
++----------------+--------------------------+----------------------+--------------------+
+| Feature        | Reference Mean |SHAP|    | Batch Mean |SHAP|    | Absolute Change    |
++----------------+--------------------------+----------------------+--------------------+
+| age            | 0.04697547201610726      | 0.033246940070806835 | -0.013728531945300 |
+| hours-per-week | 0.032942288087979416     | 0.040248057054525645 |  0.007305768966546 |
+| workclass      | 0.02131128338074695      | 0.023354470975706785 |  0.002043187594960 |
+| capital-gain   | 0.055567374446705155     | 0.036739866757116366 | -0.018827507689589 |
+| fnlwgt         | 0.017798909717319972     | 0.009059896632503464 | -0.008739013084817 |
+| occupation     | 0.07186819569656339      | 0.06611495116045628  | -0.005753244536107 |
+| native-country | 0.013392002458552165     | 0.008924981152912289 | -0.004467021305640 |
+| marital-status | 0.09373824981104793      | 0.09196163165117677  | -0.001776618159871 |
+| relationship   | 0.07285388082082599      | 0.07120520577685109  | -0.001648675043975 |
+| race           | 0.005530729688603977     | 0.004556795750224523 | -0.000973933938379 |
+| education      | 0.04699515441577529      | 0.04676922619445675  | -0.000225928221319 |
+| education-num  | 0.04802902755939524      | 0.04872540742408197  |  0.000696379864687 |
+| sex            | 0.016047678239242035     | 0.017023118454050568 |  0.000975440214809 |
+| capital-loss   | 0.007537309187508441     | 0.010518213045074085 |  0.002980903857566 |
++----------------+--------------------------+----------------------+--------------------+
+```
+
+Among the drifted features, attribution for `age` decreased by $-0.013728531945300423$, shifting from a reference baseline of $0.04697547201610726$ to $0.033246940070806835$ in the batch. Conversely, `hours-per-week` rose by $0.007305768966546229$ (from $0.032942288087979416$ to $0.040248057054525645$), and `workclass` increased slightly by $0.0020431875949598333$ (from $0.02131128338074695$ to $0.023354470975706785$).
+
+Crucially, attribution shifts were not confined to statistically drifted inputs. Features without detected drift also exhibited notable changes in mean absolute SHAP value; for instance, `capital-gain` demonstrated an attribution decrease of $-0.01882750768958879$ (dropping from $0.055567374446705155$ to $0.036739866757116366$), which represents the largest absolute attribution change in the entire model. 
+
+These findings reinforce that SHAP values reflect internal model score decomposition and feature reliance given the batch distribution; they do not serve as statistical drift detectors, nor do they substantiate causality between input shifts and model degradation.
+
+**SHAP Sampling Limitation:** SHAP feature attribution comparisons were calculated using 50 reference observations and 50 observations from the evaluated batch. Therefore, the reported mean absolute attribution values represent sample-based estimates rather than exhaustive explanations across the complete reference and batch datasets. The observed attribution changes should consequently be interpreted with this sampling limitation in mind.
+
+---
+
+### 4. Model Performance Analysis
+
+The Random Forest model demonstrated the following performance metrics on the 977 instances within batch 6:
+* **Accuracy:** $0.8372569089048106$
+* **Precision:** $0.6774193548387096$
+* **Recall:** $0.6228813559322034$
+* **F1-score:** $0.6490066225165563$
+* **ROC AUC:** $0.8928926782405818$
+
+The model achieved an ROC AUC of 0.8929, indicating its measured ability to distinguish between the two income classes on this evaluation batch. Precision of 67.74% indicates that approximately 67.74% of the instances predicted as belonging to the `>50K` class were correctly classified. Recall of 62.29% indicates that approximately 62.29% of the actual `>50K` instances were correctly identified. These results describe the model's classification behavior on batch 6 and should not independently be interpreted as evidence of overall model stability.
+
+---
+
+### 5. Matched Control Comparison
+
+To isolate the descriptive behavioral differences associated with batch 6, its performance metrics are directly contrasted against a matched no-drift control batch:
+
+```
++--------------------+---------------------+---------------------+-----------------------------------+
+| Metric             | No-Drift Control    | Sudden Drift        | Difference (Percentage Points)    |
++--------------------+---------------------+---------------------+-----------------------------------+
+| Accuracy           | 0.8505629477993859  | 0.8372569089048106  | -1.3306038894575267               |
+| Precision          | 0.7163461538461539  | 0.6774193548387096  | -3.8926799007444224               |
+| Recall             | 0.6313559322033898  | 0.6228813559322034  | -0.8474576271186418               |
+| F1-score           | 0.6711711711711712  | 0.6490066225165563  | -2.2164548654614924               |
+| ROC AUC            | 0.9034344335414808  | 0.8928926782405818  | -1.0541755300898958               |
++--------------------+---------------------+---------------------+-----------------------------------+
+```
+
+Across all observed metrics, the sudden-drift batch displays lower values relative to the control batch. Precision showed the largest descriptive deficit ($-3.8926799007444224$ percentage points), followed by F1-score ($-2.2164548654614924$ percentage points), accuracy ($-1.3306038894575267$ percentage points), ROC AUC ($-1.0541755300898958$ percentage points), and recall ($-0.8474576271186418$ percentage points).
+
+SHAP Sampling: Feature attribution comparisons were based on 50 reference observations and 50 observations per evaluated batch. Consequently, the estimates may be sensitive to sample composition and may not fully represent feature attribution patterns across the complete datasets.
+
+Generative Explanation Evaluation Scope: The claim-verification experiment was conducted on one generated explanation corresponding to sudden-drift batch 6. Therefore, the observed verification results demonstrate the feasibility of the proposed evidence-grounded verification approach but do not establish its generalizability across multiple batches, drift scenarios, or language-model outputs.
+
+---
+
+### 6. Interpretation and Limitations
+
+The recorded deviations provide empirical comparisons, but several methodological constraints govern their interpretation:
+1. **Covariate-Shift Stress Testing:** The sudden-drift scenario was generated via synthetic feature modifications where original labels were retained. Thus, the experimental setup represents a covariate-shift stress test rather than genuine temporal or concept drift.
+2. **Absence of Causal Inference:** Statistical drift detection in `age`, `hours-per-week`, and `workclass` signifies a distributional shift relative to baseline data, but it does not establish a causal mechanism for the observed performance deficits. The metric deltas remain descriptive associations.
+3. **Attribution vs. Distributional Drift:** SHAP assesses feature attribution within the Random Forest model's decision surface; it does not measure statistical drift or proxy distribution health.
+4. **Data Limitations:** The available evidence does not supply sub-category conditional distributions, specific transformation parameters, or domain/business impact metrics. Consequently, reaching definitive conclusions regarding the underlying data-generating mechanics remains beyond the scope of the provided experimental data.

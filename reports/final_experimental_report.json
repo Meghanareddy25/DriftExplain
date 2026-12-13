@@ -1,0 +1,270 @@
+{
+    "project": "Understanding Machine Learning Drift Through Feature-Level Analysis and Generative Explanations",
+    "dataset": "UCI Adult Income",
+    "target": "income",
+    "positive_class": ">50K",
+    "baseline_model": "Random Forest",
+    "experiment_design": {
+        "scenarios": [
+            "no_drift",
+            "sudden_drift"
+        ],
+        "batches_per_scenario": 10,
+        "features_monitored": 14,
+        "evaluation_batch": 6,
+        "evaluation_batch_records": 977,
+        "drift_methods": [
+            "Kolmogorov-Smirnov test",
+            "Chi-square test",
+            "Benjamini-Hochberg correction",
+            "Population Stability Index"
+        ],
+        "explainability_method": "SHAP mean absolute attribution"
+    },
+    "drift_summary": [
+        {
+            "scenario": "no_drift",
+            "total_batches": 10,
+            "total_features_tested": 140,
+            "total_feature_detections": 0,
+            "total_statistical_detections": 0,
+            "batches_with_drift": 0,
+            "mean_batch_psi": 0.006987897765366074
+        },
+        {
+            "scenario": "sudden_drift",
+            "total_batches": 10,
+            "total_features_tested": 140,
+            "total_feature_detections": 16,
+            "total_statistical_detections": 16,
+            "batches_with_drift": 5,
+            "mean_batch_psi": 0.09125060141841052
+        }
+    ],
+    "scenario_average_performance": [
+        {
+            "scenario": "no_drift",
+            "batches": 10,
+            "average_accuracy": 0.852390430726379,
+            "average_precision": 0.7242660423287421,
+            "average_recall": 0.6201702400666624,
+            "average_f1": 0.6679016685422898,
+            "average_roc_auc": 0.9007715847508994
+        },
+        {
+            "scenario": "sudden_drift",
+            "batches": 10,
+            "average_accuracy": 0.8508554331593873,
+            "average_precision": 0.7139610287105169,
+            "average_recall": 0.6309812438954294,
+            "average_f1": 0.6694581129153448,
+            "average_roc_auc": 0.8991833557612404
+        }
+    ],
+    "batch6": {
+        "scenario": "sudden_drift",
+        "records": 977,
+        "features_tested": 14,
+        "detected_feature_count": 3,
+        "detected_features": [
+            "age",
+            "hours-per-week",
+            "workclass"
+        ],
+        "performance": {
+            "accuracy": 0.8372569089048106,
+            "precision": 0.6774193548387096,
+            "recall": 0.6228813559322034,
+            "f1_score": 0.6490066225165563,
+            "roc_auc": 0.8928926782405818
+        },
+        "matched_control_comparison": [
+            {
+                "metric": "accuracy",
+                "no_drift": 0.8505629477993859,
+                "sudden_drift": 0.8372569089048106,
+                "difference_percentage_points": -1.3306038894575267
+            },
+            {
+                "metric": "precision",
+                "no_drift": 0.7163461538461539,
+                "sudden_drift": 0.6774193548387096,
+                "difference_percentage_points": -3.8926799007444224
+            },
+            {
+                "metric": "recall",
+                "no_drift": 0.6313559322033898,
+                "sudden_drift": 0.6228813559322034,
+                "difference_percentage_points": -0.8474576271186418
+            },
+            {
+                "metric": "f1_score",
+                "no_drift": 0.6711711711711712,
+                "sudden_drift": 0.6490066225165563,
+                "difference_percentage_points": -2.2164548654614924
+            },
+            {
+                "metric": "roc_auc",
+                "no_drift": 0.9034344335414808,
+                "sudden_drift": 0.8928926782405818,
+                "difference_percentage_points": -1.0541755300898958
+            }
+        ]
+    },
+    "scenario_level_shap": [
+        {
+            "feature": "marital-status",
+            "reference_shap": 0.09373824981104793,
+            "sudden_drift_shap": 0.09246046957561992,
+            "absolute_change": -0.0012777802354280166,
+            "percentage_change": -1.363136433636953
+        },
+        {
+            "feature": "relationship",
+            "reference_shap": 0.07285388082082599,
+            "sudden_drift_shap": 0.07307894560741282,
+            "absolute_change": 0.00022506478658683438,
+            "percentage_change": 0.3089262837491801
+        },
+        {
+            "feature": "occupation",
+            "reference_shap": 0.07186819569656339,
+            "sudden_drift_shap": 0.06432937494715557,
+            "absolute_change": -0.007538820749407815,
+            "percentage_change": -10.489787139276002
+        },
+        {
+            "feature": "capital-gain",
+            "reference_shap": 0.055567374446705155,
+            "sudden_drift_shap": 0.039140505483232044,
+            "absolute_change": -0.01642686896347311,
+            "percentage_change": -29.56207509719246
+        },
+        {
+            "feature": "education-num",
+            "reference_shap": 0.04802902755939524,
+            "sudden_drift_shap": 0.04232294868629664,
+            "absolute_change": -0.005706078873098604,
+            "percentage_change": -11.880479707906149
+        },
+        {
+            "feature": "education",
+            "reference_shap": 0.04699515441577529,
+            "sudden_drift_shap": 0.04116606299196738,
+            "absolute_change": -0.005829091423807914,
+            "percentage_change": -12.403600959019743
+        },
+        {
+            "feature": "age",
+            "reference_shap": 0.04697547201610726,
+            "sudden_drift_shap": 0.03377819061942949,
+            "absolute_change": -0.013197281396677765,
+            "percentage_change": -28.09398358392779
+        },
+        {
+            "feature": "hours-per-week",
+            "reference_shap": 0.032942288087979416,
+            "sudden_drift_shap": 0.039017297697757906,
+            "absolute_change": 0.006075009609778491,
+            "percentage_change": 18.441371144450805
+        },
+        {
+            "feature": "workclass",
+            "reference_shap": 0.02131128338074695,
+            "sudden_drift_shap": 0.02108161840612901,
+            "absolute_change": -0.00022966497461794286,
+            "percentage_change": -1.0776684374880345
+        },
+        {
+            "feature": "fnlwgt",
+            "reference_shap": 0.017798909717319972,
+            "sudden_drift_shap": 0.009955282750997472,
+            "absolute_change": -0.0078436269663225,
+            "percentage_change": -44.06801928260769
+        },
+        {
+            "feature": "sex",
+            "reference_shap": 0.016047678239242035,
+            "sudden_drift_shap": 0.017054400269754293,
+            "absolute_change": 0.0010067220305122575,
+            "percentage_change": 6.273318890769379
+        },
+        {
+            "feature": "native-country",
+            "reference_shap": 0.013392002458552165,
+            "sudden_drift_shap": 0.007088643397687072,
+            "absolute_change": -0.006303359060865093,
+            "percentage_change": -47.0680847048363
+        },
+        {
+            "feature": "capital-loss",
+            "reference_shap": 0.007537309187508441,
+            "sudden_drift_shap": 0.013136500477546286,
+            "absolute_change": 0.005599191290037845,
+            "percentage_change": 74.28634212481779
+        },
+        {
+            "feature": "race",
+            "reference_shap": 0.005530729688603977,
+            "sudden_drift_shap": 0.0045231731924799574,
+            "absolute_change": -0.0010075564961240192,
+            "percentage_change": -18.217424333720036
+        }
+    ],
+    "largest_scenario_level_shap_changes": [
+        {
+            "feature": "capital-gain",
+            "reference_shap": 0.055567374446705155,
+            "sudden_drift_shap": 0.039140505483232044,
+            "absolute_change": -0.01642686896347311,
+            "percentage_change": -29.56207509719246
+        },
+        {
+            "feature": "age",
+            "reference_shap": 0.04697547201610726,
+            "sudden_drift_shap": 0.03377819061942949,
+            "absolute_change": -0.013197281396677765,
+            "percentage_change": -28.09398358392779
+        },
+        {
+            "feature": "fnlwgt",
+            "reference_shap": 0.017798909717319972,
+            "sudden_drift_shap": 0.009955282750997472,
+            "absolute_change": -0.0078436269663225,
+            "percentage_change": -44.06801928260769
+        },
+        {
+            "feature": "occupation",
+            "reference_shap": 0.07186819569656339,
+            "sudden_drift_shap": 0.06432937494715557,
+            "absolute_change": -0.007538820749407815,
+            "percentage_change": -10.489787139276002
+        },
+        {
+            "feature": "native-country",
+            "reference_shap": 0.013392002458552165,
+            "sudden_drift_shap": 0.007088643397687072,
+            "absolute_change": -0.006303359060865093,
+            "percentage_change": -47.0680847048363
+        }
+    ],
+    "batch6_evidence_available": false,
+    "claim_verification": {
+        "total_checks": 128,
+        "passed": 95,
+        "failed": 0,
+        "not_evaluated": 33,
+        "evaluated_claim_score_percent": 100.0,
+        "evaluation_coverage_percent": 74.22
+    },
+    "claim_verification_method": "Section-aware claim-level rule-based verification",
+    "claim_verification_scope": "One generated explanation for sudden-drift batch 6",
+    "limitations": [
+        "Synthetic feature modifications retain original labels.",
+        "The experiment represents a synthetic covariate-shift stress test, not confirmed concept drift.",
+        "Performance differences are descriptive and do not establish causality.",
+        "SHAP values are sample-based estimates using 50 reference and 50 batch observations.",
+        "Scenario-level SHAP summaries must not be interpreted as batch-6-only values.",
+        "Claim verification covers one generated explanation; rule-based checks do not prove semantic correctness."
+    ]
+}

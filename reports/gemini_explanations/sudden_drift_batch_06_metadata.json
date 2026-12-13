@@ -1,0 +1,9 @@
+{
+    "model": "gemini-3.7-flash",
+    "scenario": "sudden_drift",
+    "batch": 6,
+    "prompt_file": "reports\\generated_prompts\\sudden_drift_batch_06.txt",
+    "output_file": "reports\\gemini_explanations\\sudden_drift_batch_06.txt",
+    "prompt_characters": 13610,
+    "generated_at_utc": "2026-12-11T13:15:46.099176+00:00"
+}

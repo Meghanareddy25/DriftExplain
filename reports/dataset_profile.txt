@@ -1,0 +1,150 @@
+ADULT INCOME DATASET PROFILE
+============================================================
+
+1. DATASET OVERVIEW
+Rows: 48842
+Columns: 15
+Duplicate rows: 48
+
+2. COLUMN DATA TYPES
+age                int64
+workclass            str
+fnlwgt             int64
+education            str
+education-num      int64
+marital-status       str
+occupation           str
+relationship         str
+race                 str
+sex                  str
+capital-gain       int64
+capital-loss       int64
+hours-per-week     int64
+native-country       str
+income            string
+dtype: object
+
+3. MISSING VALUES
+                Missing Count  Missing Percentage
+workclass                 963                1.97
+occupation                966                1.98
+native-country            274                0.56
+
+4. NUMERICAL FEATURE STATISTICS
+                  count       mean        std      min       25%       50%       75%        max
+age             48842.0      38.64      13.71     17.0      28.0      37.0      48.0       90.0
+fnlwgt          48842.0  189664.13  105604.03  12285.0  117550.5  178144.5  237642.0  1490400.0
+education-num   48842.0      10.08       2.57      1.0       9.0      10.0      12.0       16.0
+capital-gain    48842.0    1079.07    7452.02      0.0       0.0       0.0       0.0    99999.0
+capital-loss    48842.0      87.50     403.00      0.0       0.0       0.0       0.0     4356.0
+hours-per-week  48842.0      40.42      12.39      1.0      40.0      40.0      45.0       99.0
+
+5. CATEGORICAL FEATURE DISTRIBUTIONS
+
+workclass
+workclass
+Private             33906
+Self-emp-not-inc     3862
+Local-gov            3136
+State-gov            1981
+?                    1836
+Self-emp-inc         1695
+Federal-gov          1432
+NaN                   963
+Without-pay            21
+Never-worked           10
+Name: count, dtype: int64
+
+education
+education
+HS-grad         15784
+Some-college    10878
+Bachelors        8025
+Masters          2657
+Assoc-voc        2061
+11th             1812
+Assoc-acdm       1601
+10th             1389
+7th-8th           955
+Prof-school       834
+Name: count, dtype: int64
+
+marital-status
+marital-status
+Married-civ-spouse       22379
+Never-married            16117
+Divorced                  6633
+Separated                 1530
+Widowed                   1518
+Married-spouse-absent      628
+Married-AF-spouse           37
+Name: count, dtype: int64
+
+occupation
+occupation
+Prof-specialty       6172
+Craft-repair         6112
+Exec-managerial      6086
+Adm-clerical         5611
+Sales                5504
+Other-service        4923
+Machine-op-inspct    3022
+Transport-moving     2355
+Handlers-cleaners    2072
+?                    1843
+Name: count, dtype: int64
+
+relationship
+relationship
+Husband           19716
+Not-in-family     12583
+Own-child          7581
+Unmarried          5125
+Wife               2331
+Other-relative     1506
+Name: count, dtype: int64
+
+race
+race
+White                 41762
+Black                  4685
+Asian-Pac-Islander     1519
+Amer-Indian-Eskimo      470
+Other                   406
+Name: count, dtype: int64
+
+sex
+sex
+Male      32650
+Female    16192
+Name: count, dtype: int64
+
+native-country
+native-country
+United-States    43832
+Mexico             951
+?                  583
+Philippines        295
+NaN                274
+Germany            206
+Puerto-Rico        184
+Canada             182
+El-Salvador        155
+India              151
+Name: count, dtype: int64
+
+income
+income
+<=50K    37155
+>50K     11687
+Name: count, dtype: int64[pyarrow]
+
+6. TARGET DISTRIBUTION
+income
+<=50K    37155
+>50K     11687
+Name: count, dtype: int64[pyarrow]
+income
+<=50K    76.07
+>50K     23.93
+Name: proportion, dtype: double[pyarrow]

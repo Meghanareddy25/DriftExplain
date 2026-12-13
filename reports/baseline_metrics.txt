@@ -1,0 +1,22 @@
+RANDOM FOREST BASELINE EVALUATION
+==================================================
+
+Accuracy: 0.8524
+Precision: 0.7238
+Recall: 0.6198
+F1 Score: 0.6677
+ROC-AUC: 0.9005
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+       <=50K       0.89      0.93      0.91      7431
+        >50K       0.72      0.62      0.67      2338
+
+    accuracy                           0.85      9769
+   macro avg       0.80      0.77      0.79      9769
+weighted avg       0.85      0.85      0.85      9769
+
+CONFUSION MATRIX
+[[6878  553]
+ [ 889 1449]]

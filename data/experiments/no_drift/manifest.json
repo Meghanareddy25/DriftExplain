@@ -1,0 +1,69 @@
+{
+    "scenario": "no_drift",
+    "random_state": 42,
+    "number_of_batches": 10,
+    "drift_start_batch": null,
+    "batches": [
+        {
+            "batch_number": 1,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_01.csv"
+        },
+        {
+            "batch_number": 2,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_02.csv"
+        },
+        {
+            "batch_number": 3,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_03.csv"
+        },
+        {
+            "batch_number": 4,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_04.csv"
+        },
+        {
+            "batch_number": 5,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_05.csv"
+        },
+        {
+            "batch_number": 6,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_06.csv"
+        },
+        {
+            "batch_number": 7,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_07.csv"
+        },
+        {
+            "batch_number": 8,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_08.csv"
+        },
+        {
+            "batch_number": 9,
+            "records": 977,
+            "drift_applied": false,
+            "file": "batch_09.csv"
+        },
+        {
+            "batch_number": 10,
+            "records": 976,
+            "drift_applied": false,
+            "file": "batch_10.csv"
+        }
+    ],
+    "interpretation": "Synthetic covariate-shift stress test. Original income labels are retained after feature modifications; performance changes must be interpreted with this limitation."
+}

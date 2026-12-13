@@ -1,0 +1,387 @@
+
+You are an expert machine learning monitoring researcher.
+
+Your task is to generate a scientifically accurate explanation
+of the experimental evidence supplied below.
+
+IMPORTANT:
+The supplied JSON is the only source of experimental facts.
+Do not invent, estimate, or modify numerical values.
+
+PROJECT CONTEXT:
+Understanding Machine Learning Drift Through Feature-Level Analysis and Generative Explanations
+
+Dataset: UCI Adult Income
+Baseline model: Random Forest
+Positive class: >50K
+
+EXPERIMENTAL EVIDENCE:
+{
+  "project": {
+    "title": "Understanding Machine Learning Drift Through Feature-Level Analysis and Generative Explanations",
+    "dataset": "UCI Adult Income",
+    "baseline_model": "Random Forest",
+    "positive_class": ">50K"
+  },
+  "methodology": {
+    "drift_detection": [
+      "Kolmogorov-Smirnov test",
+      "Chi-square test",
+      "Population Stability Index",
+      "Benjamini-Hochberg correction"
+    ],
+    "performance_metrics": [
+      "accuracy",
+      "precision",
+      "recall",
+      "f1_score",
+      "roc_auc"
+    ],
+    "explainability": "SHAP mean absolute feature attribution",
+    "control_comparison": "Sudden-drift batches are compared with matching no-drift batches."
+  },
+  "experiment": {
+    "scenario": "sudden_drift",
+    "batch": 6,
+    "records": 977,
+    "total_features": 14,
+    "detected_feature_count": 3,
+    "detected_features": [
+      "age",
+      "hours-per-week",
+      "workclass"
+    ],
+    "features": [
+      {
+        "feature": "age",
+        "drift_test": "KS",
+        "p_value": 5.274989989469139e-42,
+        "adjusted_p_value": 2.4616619950855983e-41,
+        "psi": 2.1549971186430703,
+        "statistical_drift": true,
+        "psi_drift": true,
+        "drift_detected": true,
+        "psi_severity": "High",
+        "shap": {
+          "reference_mean_absolute_shap": 0.04697547201610726,
+          "batch_mean_absolute_shap": 0.033246940070806835,
+          "absolute_change": -0.013728531945300423,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "fnlwgt",
+        "drift_test": "KS",
+        "p_value": 0.757939263086931,
+        "adjusted_p_value": 0.8842624736014195,
+        "psi": 0.00428737637805977,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.017798909717319972,
+          "batch_mean_absolute_shap": 0.009059896632503464,
+          "absolute_change": -0.008739013084816508,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "education-num",
+        "drift_test": "KS",
+        "p_value": 0.5342156740182664,
+        "adjusted_p_value": 0.7168507093352918,
+        "psi": 0.01189875470508939,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.04802902755939524,
+          "batch_mean_absolute_shap": 0.04872540742408197,
+          "absolute_change": 0.0006963798646867289,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "capital-gain",
+        "drift_test": "KS",
+        "p_value": 0.9999999290619629,
+        "adjusted_p_value": 0.9999999290619629,
+        "psi": 0.0,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.055567374446705155,
+          "batch_mean_absolute_shap": 0.036739866757116366,
+          "absolute_change": -0.01882750768958879,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "capital-loss",
+        "drift_test": "KS",
+        "p_value": 0.9999173830239652,
+        "adjusted_p_value": 0.9999999290619629,
+        "psi": 0.0,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.007537309187508441,
+          "batch_mean_absolute_shap": 0.010518213045074085,
+          "absolute_change": 0.0029809038575656444,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "hours-per-week",
+        "drift_test": "KS",
+        "p_value": 7.523503420002435e-218,
+        "adjusted_p_value": 1.0532904788003409e-216,
+        "psi": 0.11662873077143833,
+        "statistical_drift": true,
+        "psi_drift": false,
+        "drift_detected": true,
+        "psi_severity": "Moderate",
+        "shap": {
+          "reference_mean_absolute_shap": 0.032942288087979416,
+          "batch_mean_absolute_shap": 0.040248057054525645,
+          "absolute_change": 0.007305768966546229,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "workclass",
+        "drift_test": "Chi-square",
+        "p_value": 3.8992867936786347e-50,
+        "adjusted_p_value": 2.7295007555750443e-49,
+        "psi": 0.185372567838375,
+        "statistical_drift": true,
+        "psi_drift": false,
+        "drift_detected": true,
+        "psi_severity": "Moderate",
+        "shap": {
+          "reference_mean_absolute_shap": 0.02131128338074695,
+          "batch_mean_absolute_shap": 0.023354470975706785,
+          "absolute_change": 0.0020431875949598333,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "education",
+        "drift_test": "Chi-square",
+        "p_value": 0.46931716722167194,
+        "adjusted_p_value": 0.7168507093352918,
+        "psi": 0.013445721094614223,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.04699515441577529,
+          "batch_mean_absolute_shap": 0.04676922619445675,
+          "absolute_change": -0.00022592822131854012,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "marital-status",
+        "drift_test": "Chi-square",
+        "p_value": 0.4500790980277074,
+        "adjusted_p_value": 0.7168507093352918,
+        "psi": 0.015736758356251865,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.09373824981104793,
+          "batch_mean_absolute_shap": 0.09196163165117677,
+          "absolute_change": -0.0017766181598711656,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "occupation",
+        "drift_test": "Chi-square",
+        "p_value": 0.5632398430491579,
+        "adjusted_p_value": 0.7168507093352918,
+        "psi": 0.013040542428478562,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.07186819569656339,
+          "batch_mean_absolute_shap": 0.06611495116045628,
+          "absolute_change": -0.005753244536107108,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "relationship",
+        "drift_test": "Chi-square",
+        "p_value": 0.46494593571509335,
+        "adjusted_p_value": 0.7168507093352918,
+        "psi": 0.004907724713146312,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.07285388082082599,
+          "batch_mean_absolute_shap": 0.07120520577685109,
+          "absolute_change": -0.0016486750439748954,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "race",
+        "drift_test": "Chi-square",
+        "p_value": 0.028242222673522346,
+        "adjusted_p_value": 0.09884777935732822,
+        "psi": 0.007866531213125827,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.005530729688603977,
+          "batch_mean_absolute_shap": 0.004556795750224523,
+          "absolute_change": -0.0009739339383794537,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "sex",
+        "drift_test": "Chi-square",
+        "p_value": 0.5480793410492601,
+        "adjusted_p_value": 0.7168507093352918,
+        "psi": 0.00038110870432939755,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.016047678239242035,
+          "batch_mean_absolute_shap": 0.017023118454050568,
+          "absolute_change": 0.0009754402148085331,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      },
+      {
+        "feature": "native-country",
+        "drift_test": "Chi-square",
+        "p_value": 0.2623539288105882,
+        "adjusted_p_value": 0.7168507093352918,
+        "psi": 0.004053288816183386,
+        "statistical_drift": false,
+        "psi_drift": false,
+        "drift_detected": false,
+        "psi_severity": "Low",
+        "shap": {
+          "reference_mean_absolute_shap": 0.013392002458552165,
+          "batch_mean_absolute_shap": 0.008924981152912289,
+          "absolute_change": -0.004467021305639876,
+          "interpretation": "Change in average absolute model attribution; not a measure of statistical drift."
+        }
+      }
+    ],
+    "performance_metrics": {
+      "accuracy": 0.8372569089048106,
+      "precision": 0.6774193548387096,
+      "recall": 0.6228813559322034,
+      "f1_score": 0.6490066225165563,
+      "roc_auc": 0.8928926782405818
+    },
+    "matched_control_comparison": {
+      "accuracy": {
+        "no_drift": 0.8505629477993859,
+        "sudden_drift": 0.8372569089048106,
+        "difference_percentage_points": -1.3306038894575267
+      },
+      "precision": {
+        "no_drift": 0.7163461538461539,
+        "sudden_drift": 0.6774193548387096,
+        "difference_percentage_points": -3.8926799007444224
+      },
+      "recall": {
+        "no_drift": 0.6313559322033898,
+        "sudden_drift": 0.6228813559322034,
+        "difference_percentage_points": -0.8474576271186418
+      },
+      "f1_score": {
+        "no_drift": 0.6711711711711712,
+        "sudden_drift": 0.6490066225165563,
+        "difference_percentage_points": -2.2164548654614924
+      },
+      "roc_auc": {
+        "no_drift": 0.9034344335414808,
+        "sudden_drift": 0.8928926782405818,
+        "difference_percentage_points": -1.0541755300898958
+      }
+    },
+    "interpretation_constraints": [
+      "Statistical drift detection does not establish causation.",
+      "SHAP importance measures model attribution, not distribution drift.",
+      "Performance differences are descriptive comparisons.",
+      "Synthetic feature modifications retain original labels; results represent a covariate-shift stress test."
+    ]
+  }
+}
+
+INSTRUCTIONS:
+
+1. Summarize the detected drift status for this batch.
+
+2. Identify the features for which drift was detected.
+   Explain the statistical evidence using the supplied test
+   results, adjusted p-values, and PSI values.
+
+3. Distinguish statistical drift detection from PSI severity.
+   Do not describe a feature as statistically significant
+   solely because of its PSI value.
+
+4. Discuss SHAP results only as changes in average absolute
+   model attribution.
+   SHAP is not a statistical drift detector and does not
+   establish causality.
+
+5. Analyze model performance using the supplied metrics.
+
+6. Compare sudden-drift performance with its matched
+   no-drift control using the supplied percentage-point
+   differences.
+
+7. Do not claim that drift caused performance changes.
+   Describe observed associations and differences only.
+
+8. Explicitly acknowledge the synthetic covariate-shift
+   nature of the experiment and its limitations.
+
+9. Do not invent feature-level explanations, category
+   distributions, business impacts, or causal mechanisms
+   that are absent from the evidence.
+
+10. If evidence is insufficient to support a conclusion,
+    state that limitation clearly.
+
+OUTPUT FORMAT:
+
+Use the following headings:
+
+1. Experimental Overview
+2. Drift Detection Findings
+3. Feature-Level SHAP Analysis
+4. Model Performance Analysis
+5. Matched Control Comparison
+6. Interpretation and Limitations
+
+Write in formal academic language suitable for an IEEE
+research paper.
+
+Avoid unnecessary repetition. Maintain numerical accuracy.

@@ -1,0 +1,80 @@
+DRIFT IMPACT ANALYSIS REPORT
+======================================================================
+
+1. PRE-DRIFT VS POST-DRIFT PERFORMANCE
+
+Scenario: no_drift
+accuracy: Pre = 0.8542, Post = 0.8505, Change = -0.37 percentage points
+precision: Pre = 0.7254, Post = 0.7231, Change = -0.23 percentage points
+recall: Pre = 0.6264, Post = 0.6139, Change = -1.24 percentage points
+f1_score: Pre = 0.6722, Post = 0.6636, Change = -0.85 percentage points
+roc_auc: Pre = 0.9038, Post = 0.8977, Change = -0.61 percentage points
+
+Scenario: sudden_drift
+accuracy: Pre = 0.8542, Post = 0.8475, Change = -0.68 percentage points
+precision: Pre = 0.7254, Post = 0.7025, Change = -2.29 percentage points
+recall: Pre = 0.6264, Post = 0.6356, Change = +0.92 percentage points
+f1_score: Pre = 0.6722, Post = 0.6668, Change = -0.54 percentage points
+roc_auc: Pre = 0.9038, Post = 0.8946, Change = -0.92 percentage points
+
+
+2. MATCHED BATCH COMPARISON
+Average post-injection accuracy difference: -0.307 percentage points
+Average post-injection precision difference: -2.061 percentage points
+Average post-injection recall difference: +2.162 percentage points
+Average post-injection f1_score difference: +0.311 percentage points
+Average post-injection roc_auc difference: -0.318 percentage points
+
+
+3. FEATURE-LEVEL DRIFT DETECTION
+
+Scenario: no_drift
+Batch 01: 0/14 features detected
+Detected features: None
+Batch 02: 0/14 features detected
+Detected features: None
+Batch 03: 0/14 features detected
+Detected features: None
+Batch 04: 0/14 features detected
+Detected features: None
+Batch 05: 0/14 features detected
+Detected features: None
+Batch 06: 0/14 features detected
+Detected features: None
+Batch 07: 0/14 features detected
+Detected features: None
+Batch 08: 0/14 features detected
+Detected features: None
+Batch 09: 0/14 features detected
+Detected features: None
+Batch 10: 0/14 features detected
+Detected features: None
+
+Scenario: sudden_drift
+Batch 01: 0/14 features detected
+Detected features: None
+Batch 02: 0/14 features detected
+Detected features: None
+Batch 03: 0/14 features detected
+Detected features: None
+Batch 04: 0/14 features detected
+Detected features: None
+Batch 05: 0/14 features detected
+Detected features: None
+Batch 06: 3/14 features detected
+Detected features: age, hours-per-week, workclass
+Batch 07: 3/14 features detected
+Detected features: age, hours-per-week, workclass
+Batch 08: 4/14 features detected
+Detected features: age, hours-per-week, workclass, sex
+Batch 09: 3/14 features detected
+Detected features: age, hours-per-week, workclass
+Batch 10: 3/14 features detected
+Detected features: age, hours-per-week, workclass
+
+
+4. INTERPRETATION
+This analysis compares observed performance changes with statistically detected feature distribution changes.
+The matched batch comparison uses corresponding original test batches across the two scenarios.
+Observed associations do not establish that a particular feature caused a performance change.
+Synthetic feature modifications retain the original income labels. Therefore, results represent a controlled covariate-shift stress test and do not establish that the modified labels remain valid.

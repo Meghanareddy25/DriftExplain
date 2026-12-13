@@ -1,0 +1,948 @@
+{
+    "scenario": "sudden_drift",
+    "batch": 6,
+    "method": "Section-aware claim-level rule-based verification",
+    "summary": {
+        "total_checks": 128,
+        "passed": 95,
+        "failed": 0,
+        "not_evaluated": 33,
+        "evaluated_claim_score_percent": 100.0,
+        "evaluation_coverage_percent": 74.22
+    },
+    "results": [
+        {
+            "claim": "age: detected drift claim",
+            "expected": true,
+            "observed": true,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "age: raw p-value",
+            "expected": 5.274989989469139e-42,
+            "observed": 5.274989989469139e-42,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "age: adjusted p-value",
+            "expected": 2.4616619950855983e-41,
+            "observed": 2.4616619950855983e-41,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "age: PSI",
+            "expected": 2.1549971186430703,
+            "observed": 2.1549971186430703,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "age: test identification",
+            "expected": "KS",
+            "observed": "KS",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "fnlwgt: raw p-value",
+            "expected": 0.757939263086931,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "fnlwgt: adjusted p-value",
+            "expected": 0.8842624736014195,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "fnlwgt: PSI",
+            "expected": 0.00428737637805977,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "education-num: raw p-value",
+            "expected": 0.5342156740182664,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "education-num: adjusted p-value",
+            "expected": 0.7168507093352918,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "education-num: PSI",
+            "expected": 0.01189875470508939,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "capital-gain: raw p-value",
+            "expected": 0.9999999290619629,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "capital-gain: adjusted p-value",
+            "expected": 0.9999999290619629,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "capital-gain: PSI",
+            "expected": 0.0,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "capital-loss: raw p-value",
+            "expected": 0.9999173830239652,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "capital-loss: adjusted p-value",
+            "expected": 0.9999999290619629,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "capital-loss: PSI",
+            "expected": 0.0,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "hours-per-week: detected drift claim",
+            "expected": true,
+            "observed": true,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: raw p-value",
+            "expected": 7.523503420002435e-218,
+            "observed": 7.523503420002435e-218,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: adjusted p-value",
+            "expected": 1.0532904788003409e-216,
+            "observed": 1.0532904788003409e-216,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: PSI",
+            "expected": 0.11662873077143833,
+            "observed": 0.11662873077143833,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: test identification",
+            "expected": "KS",
+            "observed": "KS",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: detected drift claim",
+            "expected": true,
+            "observed": true,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: raw p-value",
+            "expected": 3.8992867936786347e-50,
+            "observed": 3.8992867936786347e-50,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: adjusted p-value",
+            "expected": 2.7295007555750443e-49,
+            "observed": 2.7295007555750443e-49,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: PSI",
+            "expected": 0.185372567838375,
+            "observed": 0.185372567838375,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: test identification",
+            "expected": "Chi-square",
+            "observed": "Chi-square",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education: raw p-value",
+            "expected": 0.46931716722167194,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "education: adjusted p-value",
+            "expected": 0.7168507093352918,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "education: PSI",
+            "expected": 0.013445721094614223,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "marital-status: raw p-value",
+            "expected": 0.4500790980277074,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "marital-status: adjusted p-value",
+            "expected": 0.7168507093352918,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "marital-status: PSI",
+            "expected": 0.015736758356251865,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "occupation: raw p-value",
+            "expected": 0.5632398430491579,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "occupation: adjusted p-value",
+            "expected": 0.7168507093352918,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "occupation: PSI",
+            "expected": 0.013040542428478562,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "relationship: raw p-value",
+            "expected": 0.46494593571509335,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "relationship: adjusted p-value",
+            "expected": 0.7168507093352918,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "relationship: PSI",
+            "expected": 0.004907724713146312,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "race: raw p-value",
+            "expected": 0.028242222673522346,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "race: adjusted p-value",
+            "expected": 0.09884777935732822,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "race: PSI",
+            "expected": 0.007866531213125827,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "sex: raw p-value",
+            "expected": 0.5480793410492601,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "sex: adjusted p-value",
+            "expected": 0.7168507093352918,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "sex: PSI",
+            "expected": 0.00038110870432939755,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "native-country: raw p-value",
+            "expected": 0.2623539288105882,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "native-country: adjusted p-value",
+            "expected": 0.7168507093352918,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical claim was made."
+        },
+        {
+            "claim": "native-country: PSI",
+            "expected": 0.004053288816183386,
+            "observed": null,
+            "status": "NOT_EVALUATED",
+            "note": "No explicit feature-specific numerical PSI value was stated."
+        },
+        {
+            "claim": "age: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "age: reference SHAP",
+            "expected": 0.04697547201610726,
+            "observed": 0.04697547201610726,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "age: batch SHAP",
+            "expected": 0.033246940070806835,
+            "observed": 0.033246940070806835,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "age: SHAP change",
+            "expected": -0.013728531945300423,
+            "observed": -0.0137285319453,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "fnlwgt: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "fnlwgt: reference SHAP",
+            "expected": 0.017798909717319972,
+            "observed": 0.017798909717319972,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "fnlwgt: batch SHAP",
+            "expected": 0.009059896632503464,
+            "observed": 0.009059896632503464,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "fnlwgt: SHAP change",
+            "expected": -0.008739013084816508,
+            "observed": -0.008739013084817,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education-num: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education-num: reference SHAP",
+            "expected": 0.04802902755939524,
+            "observed": 0.04802902755939524,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education-num: batch SHAP",
+            "expected": 0.04872540742408197,
+            "observed": 0.04872540742408197,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education-num: SHAP change",
+            "expected": 0.0006963798646867289,
+            "observed": 0.000696379864687,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-gain: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-gain: reference SHAP",
+            "expected": 0.055567374446705155,
+            "observed": 0.055567374446705155,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-gain: batch SHAP",
+            "expected": 0.036739866757116366,
+            "observed": 0.036739866757116366,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-gain: SHAP change",
+            "expected": -0.01882750768958879,
+            "observed": -0.018827507689589,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-loss: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-loss: reference SHAP",
+            "expected": 0.007537309187508441,
+            "observed": 0.007537309187508441,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-loss: batch SHAP",
+            "expected": 0.010518213045074085,
+            "observed": 0.010518213045074085,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "capital-loss: SHAP change",
+            "expected": 0.0029809038575656444,
+            "observed": 0.002980903857566,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: reference SHAP",
+            "expected": 0.032942288087979416,
+            "observed": 0.032942288087979416,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: batch SHAP",
+            "expected": 0.040248057054525645,
+            "observed": 0.040248057054525645,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "hours-per-week: SHAP change",
+            "expected": 0.007305768966546229,
+            "observed": 0.007305768966546,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: reference SHAP",
+            "expected": 0.02131128338074695,
+            "observed": 0.02131128338074695,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: batch SHAP",
+            "expected": 0.023354470975706785,
+            "observed": 0.023354470975706785,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "workclass: SHAP change",
+            "expected": 0.0020431875949598333,
+            "observed": 0.00204318759496,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education: reference SHAP",
+            "expected": 0.04699515441577529,
+            "observed": 0.04699515441577529,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education: batch SHAP",
+            "expected": 0.04676922619445675,
+            "observed": 0.04676922619445675,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "education: SHAP change",
+            "expected": -0.00022592822131854012,
+            "observed": -0.000225928221319,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "marital-status: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "marital-status: reference SHAP",
+            "expected": 0.09373824981104793,
+            "observed": 0.09373824981104793,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "marital-status: batch SHAP",
+            "expected": 0.09196163165117677,
+            "observed": 0.09196163165117677,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "marital-status: SHAP change",
+            "expected": -0.0017766181598711656,
+            "observed": -0.001776618159871,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "occupation: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "occupation: reference SHAP",
+            "expected": 0.07186819569656339,
+            "observed": 0.07186819569656339,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "occupation: batch SHAP",
+            "expected": 0.06611495116045628,
+            "observed": 0.06611495116045628,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "occupation: SHAP change",
+            "expected": -0.005753244536107108,
+            "observed": -0.005753244536107,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "relationship: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "relationship: reference SHAP",
+            "expected": 0.07285388082082599,
+            "observed": 0.07285388082082599,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "relationship: batch SHAP",
+            "expected": 0.07120520577685109,
+            "observed": 0.07120520577685109,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "relationship: SHAP change",
+            "expected": -0.0016486750439748954,
+            "observed": -0.001648675043975,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "race: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "race: reference SHAP",
+            "expected": 0.005530729688603977,
+            "observed": 0.005530729688603977,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "race: batch SHAP",
+            "expected": 0.004556795750224523,
+            "observed": 0.004556795750224523,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "race: SHAP change",
+            "expected": -0.0009739339383794537,
+            "observed": -0.000973933938379,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "sex: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "sex: reference SHAP",
+            "expected": 0.016047678239242035,
+            "observed": 0.016047678239242035,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "sex: batch SHAP",
+            "expected": 0.017023118454050568,
+            "observed": 0.017023118454050568,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "sex: SHAP change",
+            "expected": 0.0009754402148085331,
+            "observed": 0.000975440214809,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "native-country: SHAP table row",
+            "expected": "Feature row expected",
+            "observed": "Feature row found",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "native-country: reference SHAP",
+            "expected": 0.013392002458552165,
+            "observed": 0.013392002458552165,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "native-country: batch SHAP",
+            "expected": 0.008924981152912289,
+            "observed": 0.008924981152912289,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "native-country: SHAP change",
+            "expected": -0.004467021305639876,
+            "observed": -0.00446702130564,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Performance: accuracy",
+            "expected": 0.8372569089048106,
+            "observed": 0.8372569089048106,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Performance: precision",
+            "expected": 0.6774193548387096,
+            "observed": 0.6774193548387096,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Performance: recall",
+            "expected": 0.6228813559322034,
+            "observed": 0.6228813559322034,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Performance: f1_score",
+            "expected": 0.6490066225165563,
+            "observed": 0.6490066225165563,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Performance: roc_auc",
+            "expected": 0.8928926782405818,
+            "observed": 0.8928926782405818,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: accuracy: no_drift",
+            "expected": 0.8505629477993859,
+            "observed": 0.8505629477993859,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: accuracy: sudden_drift",
+            "expected": 0.8372569089048106,
+            "observed": 0.8372569089048106,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: accuracy: difference_percentage_points",
+            "expected": -1.3306038894575267,
+            "observed": -1.3306038894575267,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: precision: no_drift",
+            "expected": 0.7163461538461539,
+            "observed": 0.7163461538461539,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: precision: sudden_drift",
+            "expected": 0.6774193548387096,
+            "observed": 0.6774193548387096,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: precision: difference_percentage_points",
+            "expected": -3.8926799007444224,
+            "observed": -3.8926799007444224,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: recall: no_drift",
+            "expected": 0.6313559322033898,
+            "observed": 0.6313559322033898,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: recall: sudden_drift",
+            "expected": 0.6228813559322034,
+            "observed": 0.6228813559322034,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: recall: difference_percentage_points",
+            "expected": -0.8474576271186418,
+            "observed": -0.8474576271186418,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: f1_score: no_drift",
+            "expected": 0.6711711711711712,
+            "observed": 0.6711711711711712,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: f1_score: sudden_drift",
+            "expected": 0.6490066225165563,
+            "observed": 0.6490066225165563,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: f1_score: difference_percentage_points",
+            "expected": -2.2164548654614924,
+            "observed": -2.2164548654614924,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: roc_auc: no_drift",
+            "expected": 0.9034344335414808,
+            "observed": 0.9034344335414808,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: roc_auc: sudden_drift",
+            "expected": 0.8928926782405818,
+            "observed": 0.8928926782405818,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Control comparison: roc_auc: difference_percentage_points",
+            "expected": -1.0541755300898958,
+            "observed": -1.0541755300898958,
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "SHAP is not a statistical drift detector",
+            "expected": [
+                "they do not serve as statistical drift detectors",
+                "not a statistical drift detector",
+                "does not measure statistical drift"
+            ],
+            "observed": "they do not serve as statistical drift detectors",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Causality limitation",
+            "expected": [
+                "does not establish a causal",
+                "do not establish causality",
+                "does not substantiate causality"
+            ],
+            "observed": "does not establish a causal",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Synthetic covariate-shift limitation",
+            "expected": [
+                "covariate-shift stress test",
+                "synthetic covariate shift"
+            ],
+            "observed": "covariate-shift stress test",
+            "status": "PASS",
+            "note": null
+        },
+        {
+            "claim": "Matched control mentioned",
+            "expected": [
+                "matched no-drift control",
+                "matched control batch",
+                "no-drift control batch"
+            ],
+            "observed": "matched no-drift control",
+            "status": "PASS",
+            "note": null
+        }
+    ],
+    "manual_review_flags": [
+        {
+            "issue": "Potentially incorrect metric interpretation",
+            "evidence": "Precision and recall appear to be described as false-positive and false-negative rates.",
+            "recommendation": "Correct the interpretation. Precision and recall are not themselves FPR and FNR."
+        },
+        {
+            "issue": "Potentially unsupported performance conclusion",
+            "evidence": "The explanation claims that the model retains overall discriminative capacity.",
+            "recommendation": "Qualify the statement or support it with an explicit baseline comparison and a defined criterion."
+        },
+        {
+            "issue": "SHAP sample-size limitation omitted",
+            "evidence": "The explanation does not connect SHAP results to the 50-reference / 50-per-batch sample size.",
+            "recommendation": "Disclose that SHAP comparisons use 50 reference and 50 batch samples."
+        }
+    ],
+    "limitations": [
+        "Numerical matching does not prove semantic correctness.",
+        "Rule-based checks cannot identify every unsupported statement.",
+        "Manual review is required for contextual and scientific validity."
+    ]
+}
